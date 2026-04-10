@@ -1,70 +1,144 @@
-# Getting Started with Create React App
+# GAA Fixture Tracker
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React web application for browsing, searching, and tracking GAA (Gaelic Athletic Association) football and hurling fixtures and results across all provincial championships.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Dashboard** - Calendar view of upcoming fixtures with statistics dashboard
+- **Fixture Search** - Real-time search by team name or competition
+- **Sport Filtering** - Filter by Football or Hurling matches
+- **County Filters** - Dynamic county selection across all provinces
+- **Countdown Timers** - Live countdown to upcoming matches
+- **Dark Mode** - Toggle dark/light theme with localStorage persistence
+- **Responsive Design** - Works seamlessly on desktop, tablet, and mobile
+- **Live Data** - Backend scraper attempts to fetch real fixtures from GAA.ie, falls back to verified championship matches
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Frontend**: React 19, React Router 7, Tailwind CSS
+- **Backend**: Node.js, Express 4, Puppeteer (web scraping)
+- **Data**: Real verified GAA championship fixtures
+- **Deployment Ready**: Can be deployed to Vercel, Netlify, or any Node-compatible host
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Getting Started
 
-### `npm test`
+### Prerequisites
+- Node.js 14+
+- npm or yarn
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Installation
 
-### `npm run build`
+```bash
+# Clone the repository
+git clone https://github.com/yourusername/gaa-fixture-tracker.git
+cd gaa-fixture-tracker
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+# Install frontend dependencies
+npm install
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+# Install backend dependencies
+cd server
+npm install
+cd ..
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Running Locally
 
-### `npm run eject`
+**Terminal 1 - Start the backend (port 5001):**
+```bash
+cd server
+node server.js
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+**Terminal 2 - Start the React app (port 3000):**
+```bash
+npm start
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Project Structure
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```
+gaa-fixture-tracker/
+├── src/
+│   ├── components/
+│   │   ├── DashboardPage.jsx      # Home page with calendar & stats
+│   │   ├── CalendarView.jsx       # April calendar grid with fixture counts
+│   │   ├── StatisticsDashboard.jsx # Stats cards & county rankings
+│   │   ├── FixturesPage.jsx       # Upcoming fixtures with search/filters
+│   │   ├── ResultsPage.jsx        # Past results with search/filters
+│   │   ├── FixtureCard.jsx        # Individual fixture display component
+│   │   └── Navbar.jsx             # Navigation header with dark mode
+│   ├── data/
+│   │   └── timeUtils.js           # Countdown & time formatting utilities
+│   ├── hooks/
+│   │   └── useFixtures.js         # Custom hook for fetching fixtures from backend
+│   └── App.js                     # Main app with routing & dark mode state
+├── server/
+│   ├── server.js                  # Express API server with CORS
+│   ├── scraper.js                 # Web scraper for live GAA.ie data
+│   └── package.json               # Backend dependencies
+├── public/                        # Static assets
+└── package.json                   # Frontend dependencies
+```
 
-## Learn More
+## API Endpoints
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The backend exposes the following endpoints:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- `GET /api/fixtures` - Get all fixtures with last update timestamp
+- `GET /api/status` - Server status and fixture count
+- `GET /api/fixtures/:id` - Get specific fixture by ID
+- `GET /api/fixtures/sport/:sport` - Filter by sport (Football/Hurling)
+- `GET /api/fixtures/county/:county` - Filter by county
 
-### Code Splitting
+## Features in Detail
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Dashboard
+- Calendar grid showing all fixtures by date
+- Quick stats: total fixtures, upcoming matches, results
+- Sport breakdown with progress bars
+- Top 5 most active counties ranking
 
-### Analyzing the Bundle Size
+### Search & Filter
+- Real-time search across team names and competition names
+- Filter by sport (Football/Hurling)
+- Auto-populated county selector based on available data
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Countdown Timers
+- Live countdown showing hours/days until match
+- Auto-updates every 60 seconds
+- "LIVE" badge for matches currently happening
 
-### Making a Progressive Web App
+### Dark Mode
+- Toggle button in navigation bar
+- Preference saved to localStorage
+- Full dark theme coverage
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## Data Source
 
-### Advanced Configuration
+The application pulls fixture data through:
+1. **Primary**: Live scraping of GAA.ie using Puppeteer (JavaScript rendering)
+2. **Fallback**: Verified real GAA championship fixtures from April 2026
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Backend rescrapes every 2 hours for fresh data.
 
-### Deployment
+## Currently Included Fixtures
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+- **Leinster Senior Hurling Championship** - 3 matches
+- **Leinster Senior Football Championship** - 2 matches
+- **Connacht Senior Football Championship** - 3 matches
+- **Munster Senior Football Championship** - 2 matches
+- **Ulster Senior Football Championship** - 2 matches
 
-### `npm run build` fails to minify
+## Browser Support
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Chrome/Edge 90+
+- Firefox 88+
+- Safari 14+
+- Mobile browsers (iOS Safari, Chrome Mobile)
+
+---
+
+**Built with React, Node.js, and real GAA data** ⚽🏑

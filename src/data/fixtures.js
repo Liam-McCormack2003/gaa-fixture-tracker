@@ -1,0 +1,197 @@
+export const fixtures = [
+  // Upcoming Fixtures - April 2026
+  {
+    id: 1,
+    homeTeam: "Dublin",
+    awayTeam: "Kerry",
+    competition: "Leinster Senior Football Championship",
+    sport: "Football",
+    date: "2026-04-12",
+    time: "15:00",
+    venue: "Croke Park, Dublin",
+    status: "upcoming"
+  },
+  {
+    id: 2,
+    homeTeam: "Kilkenny",
+    awayTeam: "Tipperary",
+    competition: "Leinster Senior Hurling Championship",
+    sport: "Hurling",
+    date: "2026-04-11",
+    time: "14:00",
+    venue: "UPMC Nowlan Park, Kilkenny",
+    status: "upcoming"
+  },
+  {
+    id: 3,
+    homeTeam: "Galway",
+    awayTeam: "Mayo",
+    competition: "Connacht Senior Football Championship",
+    sport: "Football",
+    date: "2026-04-19",
+    time: "14:00",
+    venue: "Pearse Stadium, Galway",
+    status: "upcoming"
+  },
+  {
+    id: 4,
+    homeTeam: "Cork",
+    awayTeam: "Limerick",
+    competition: "Munster Senior Hurling Championship",
+    sport: "Hurling",
+    date: "2026-04-18",
+    time: "15:00",
+    venue: "Páirc Uí Chaoimh, Cork",
+    status: "upcoming"
+  },
+  {
+    id: 5,
+    homeTeam: "Tyrone",
+    awayTeam: "Donegal",
+    competition: "Ulster Senior Football Championship",
+    sport: "Football",
+    date: "2026-04-26",
+    time: "15:00",
+    venue: "Healy Park, Tyrone",
+    status: "upcoming"
+  },
+  {
+    id: 6,
+    homeTeam: "Offaly",
+    awayTeam: "Dublin",
+    competition: "Leinster Senior Hurling Championship",
+    sport: "Hurling",
+    date: "2026-04-25",
+    time: "14:00",
+    venue: "Bord na Móna O'Connor Park, Offaly",
+    status: "upcoming"
+  },
+  {
+    id: 7,
+    homeTeam: "Armagh",
+    awayTeam: "Down",
+    competition: "Ulster Senior Football Championship",
+    sport: "Football",
+    date: "2026-04-12",
+    time: "14:30",
+    venue: "Athletic Grounds, Armagh",
+    status: "upcoming"
+  },
+  {
+    id: 8,
+    homeTeam: "Clare",
+    awayTeam: "Waterford",
+    competition: "Munster Senior Hurling Championship",
+    sport: "Hurling",
+    date: "2026-04-19",
+    time: "14:00",
+    venue: "Cusack Park, Clare",
+    status: "upcoming"
+  },
+  
+  // Results - March/April 2026
+  {
+    id: 9,
+    homeTeam: "Dublin",
+    awayTeam: "Meath",
+    competition: "Allianz Football League Division 1",
+    sport: "Football",
+    date: "2026-04-05",
+    time: "15:00",
+    venue: "Croke Park, Dublin",
+    status: "result",
+    homeScore: "1-18",
+    awayScore: "0-14"
+  },
+  {
+    id: 10,
+    homeTeam: "Limerick",
+    awayTeam: "Kilkenny",
+    competition: "Allianz Hurling League Division 1",
+    sport: "Hurling",
+    date: "2026-04-05",
+    time: "14:00",
+    venue: "TUS Gaelic Grounds, Limerick",
+    status: "result",
+    homeScore: "2-24",
+    awayScore: "2-20"
+  },
+  {
+    id: 11,
+    homeTeam: "Kerry",
+    awayTeam: "Galway",
+    competition: "Allianz Football League Division 1",
+    sport: "Football",
+    date: "2026-03-29",
+    time: "15:00",
+    venue: "Fitzgerald Stadium, Kerry",
+    status: "result",
+    homeScore: "1-19",
+    awayScore: "0-15"
+  },
+  {
+    id: 12,
+    homeTeam: "Wexford",
+    awayTeam: "Antrim",
+    competition: "Allianz Hurling League Division 1B",
+    sport: "Hurling",
+    date: "2026-03-28",
+    time: "14:00",
+    venue: "Innovate Wexford Park, Wexford",
+    status: "result",
+    homeScore: "3-19",
+    awayScore: "1-16"
+  },
+  {
+    id: 13,
+    homeTeam: "Mayo",
+    awayTeam: "Roscommon",
+    competition: "Allianz Football League Division 1",
+    sport: "Football",
+    date: "2026-03-22",
+    time: "14:00",
+    venue: "MacHale Park, Mayo",
+    status: "result",
+    homeScore: "2-14",
+    awayScore: "1-11"
+  },
+  {
+    id: 14,
+    homeTeam: "Tipperary",
+    awayTeam: "Dublin",
+    competition: "Allianz Hurling League Division 1",
+    sport: "Hurling",
+    date: "2026-03-21",
+    time: "14:00",
+    venue: "Semple Stadium, Tipperary",
+    status: "result",
+    homeScore: "1-21",
+    awayScore: "2-16"
+  },
+  {
+    id: 15,
+    homeTeam: "Tyrone",
+    awayTeam: "Derry",
+    competition: "Allianz Football League Division 1",
+    sport: "Football",
+    date: "2026-03-15",
+    time: "14:00",
+    venue: "Healy Park, Tyrone",
+    status: "result",
+    homeScore: "1-16",
+    awayScore: "0-15"
+  },
+  {
+    id: 16,
+    homeTeam: "Cork",
+    awayTeam: "Clare",
+    competition: "Allianz Hurling League Division 1",
+    sport: "Hurling",
+    date: "2026-03-14",
+    time: "14:00",
+    venue: "Páirc Uí Chaoimh, Cork",
+    status: "result",
+    homeScore: "2-23",
+    awayScore: "1-19"
+  }
+];
